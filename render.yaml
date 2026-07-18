@@ -1,0 +1,23 @@
+# Render Blueprint — deploy Placed with one click.
+# See https://render.com/docs/blueprint-spec for details.
+services:
+  - type: web
+    name: placementiq
+    runtime: python
+    plan: free
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "gunicorn app:app --bind 0.0.0.0:$PORT"
+    healthCheckPath: /health
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "0"
+      - key: RATE_LIMIT_PER_MINUTE
+        value: "30"
+      - key: ASSET_VERSION
+        value: "9"
+      - key: MAX_CONTENT_LIMIT
+        value: "2097152"
+      - key: MAX_RESUME_BYTES
+        value: "1048576"

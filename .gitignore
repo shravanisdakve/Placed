@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+
+# Data & models (keep the converted model & dataset, ignore anything else)
+*.csv
+!archive/collegePlace.csv
+
+# Test / tooling artifacts
+.pytest_cache/
+node_modules/
+
+# OS / editor
+.DS_Store
+Thonny/

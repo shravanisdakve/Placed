@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+
+{% block title %}Placed — Predict your placement with AI{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ asset('css/landing.css') }}" />
+{% endblock %}
+
+{% block content %}
+
+<section class="hero" data-parallax>
+  <div class="container">
+    <div class="hero__inner">
+      <span class="badge reveal">Powered by Random Forest · scikit-learn</span>
+
+      <h1 class="hero__title reveal">
+        Predict your placement<br />
+        with <span class="hero__accent">AI</span>
+      </h1>
+
+      <p class="hero__subtitle reveal">
+        Machine-learning powered placement prediction using your academic
+        profile analysis. Answer seven quick questions and get your odds in
+        seconds.
+      </p>
+
+      <div class="hero__actions reveal">
+        <a class="btn btn-primary btn-lg" href="/interview">Start Prediction</a>
+        <a class="btn btn-outline btn-lg" href="#how">Learn More</a>
+      </div>
+
+      <div class="hero__stats reveal">
+        <div class="stat-card">
+          <span class="stat-card__value">92.3%</span>
+          <span class="stat-card__label">Model accuracy</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-card__value">2,966</span>
+          <span class="stat-card__label">Students trained</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-card__value">7</span>
+          <span class="stat-card__label">Academic signals</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="how">
+  <div class="container">
+    <div class="section__head reveal">
+      <span class="badge">How it works</span>
+      <h2 class="section__title">From profile to prediction in under a minute</h2>
+      <p class="section__subtitle">
+        No signup, no jargon. A short guided interview, analyzed by a model
+        trained on real campus placement data.
+      </p>
+    </div>
+
+    <div class="steps">
+      <article class="step reveal">
+        <div class="step__index">01</div>
+        <h3>Answer the interview</h3>
+        <p>Seven conversational questions about your age, stream, academics and more.</p>
+      </article>
+      <article class="step reveal">
+        <div class="step__index">02</div>
+        <h3>AI analyzes your profile</h3>
+        <p>A Random Forest model weighs your academic signals against historical placements.</p>
+      </article>
+      <article class="step reveal">
+        <div class="step__index">03</div>
+        <h3>Get your results</h3>
+        <p>A dashboard with your placement probability, confidence and personalized advice.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tint" id="about">
+  <div class="container">
+    <div class="about">
+      <div class="about__copy reveal">
+        <span class="badge">About</span>
+        <h2 class="section__title">Built for the way placement prep really works</h2>
+        <p class="section__subtitle">
+          Placement season is stressful and opaque. Placed gives students a
+          data-backed read on their odds and a clear list of what to improve —
+          before recruiters walk through the door.
+        </p>
+        <ul class="about__list">
+          <li>Uses CGPA, internships, stream, backlogs and more</li>
+          <li>Every prediction ships with a probability, not a guess</li>
+          <li>Recommendations tailored to your weakest signals</li>
+        </ul>
+        <a class="btn btn-dark" href="/interview">Check your odds →</a>
+      </div>
+
+      <div class="about__visual reveal" aria-hidden="true">
+        <div class="gauge-card">
+          <svg viewBox="0 0 120 120" class="gauge">
+            <circle cx="60" cy="60" r="52" class="gauge__track" />
+            <circle cx="60" cy="60" r="52" class="gauge__bar" />
+          </svg>
+          <div class="gauge-card__text">
+            <strong>78%</strong>
+            <span>placement odds</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="container">
+    <div class="section__head reveal">
+      <span class="badge">Contact</span>
+      <h2 class="section__title">Built by Shravani Dakve</h2>
+      <p class="section__subtitle">
+        Questions, feedback or collaboration ideas? Reach out on any channel below.
+      </p>
+    </div>
+
+    <div class="contact-grid">
+      <a class="contact-card reveal" href="https://www.linkedin.com/in/shravani-dakve-719068258" target="_blank" rel="noopener noreferrer">
+        <span class="contact-card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg>
+        </span>
+        <span class="contact-card__name">LinkedIn</span>
+        <span class="contact-card__detail">/in/shravani-dakve</span>
+        <span class="contact-card__cta">Connect ↗</span>
+      </a>
+
+      <a class="contact-card reveal" href="https://github.com/shravanisdakve" target="_blank" rel="noopener noreferrer">
+        <span class="contact-card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+        </span>
+        <span class="contact-card__name">GitHub</span>
+        <span class="contact-card__detail">/shravanisdakve</span>
+        <span class="contact-card__cta">View code ↗</span>
+      </a>
+
+      <a class="contact-card reveal" href="mailto:shravanisdakve@gmail.com">
+        <span class="contact-card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="22" height="22"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6.5 9 6 9-6"/></svg>
+        </span>
+        <span class="contact-card__name">Email</span>
+        <span class="contact-card__detail">shravanisdakve@gmail.com</span>
+        <span class="contact-card__cta">Send an email ↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section cta">
+  <div class="container">
+    <div class="cta__card reveal">
+      <h2 class="cta__title">Ready to see your placement odds?</h2>
+      <p class="cta__subtitle">It takes less than a minute. No account required.</p>
+      <a class="btn btn-primary btn-lg" href="/interview">Start Prediction</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

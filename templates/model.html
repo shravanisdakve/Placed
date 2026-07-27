@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}The Model — Placed{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ asset('css/model.css') }}" />
+{% endblock %}
+
+{% block content %}
+<div class="page">
+  <div class="container">
+    <header class="page__head reveal">
+      <span class="badge">The engine</span>
+      <h1 class="page__title">What's behind the prediction?</h1>
+      <p class="page__sub">
+        A transparent look at the Random Forest model powering Placed —
+        what it learns from, and how to read its confidence.
+      </p>
+    </header>
+
+    <section class="metrics reveal" data-metrics aria-label="Model at a glance"></section>
+
+    <section class="card reveal">
+      <h2 class="card__title">How it works</h2>
+      <ol class="steps">
+        <li class="step">
+          <span class="step__num" aria-hidden="true">1</span>
+          <div>
+            <h3>Trained on real placement records</h3>
+            <p>2966 student profiles from a campus placement dataset — age, stream, internships, CGPA, residence, and backlog history, paired with whether each student was placed.</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step__num" aria-hidden="true">2</span>
+          <div>
+            <h3>Learns which factors matter</h3>
+            <p>The Random Forest grows 100 decision trees, each finding patterns between a student's profile and their placement outcome. It learns that CGPA matters far more than gender or residence.</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step__num" aria-hidden="true">3</span>
+          <div>
+            <h3>Predicts with a confidence margin</h3>
+            <p>Your answers are turned into a probability of being placed. Anything above 50% reads as "likely placed" — the confidence score shows how far you sit from that boundary.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="card reveal">
+      <h2 class="card__title">What matters most</h2>
+      <p class="card__sub">How strongly each factor drives placement across all applicants.</p>
+      <div class="imp" data-importance></div>
+    </section>
+
+    <section class="card reveal">
+      <h2 class="card__title">Placement rates by stream</h2>
+      <p class="card__sub">Actual outcomes in the training data — a head start, not a verdict.</p>
+      <div class="streams" data-streams></div>
+    </section>
+
+    <section class="card reveal">
+      <h2 class="card__title">Honest limitations</h2>
+      <ul class="limits">
+        <li>Predictions are probabilistic, not guarantees — recruiters evaluate far more than a CV's numbers.</li>
+        <li>The dataset is a single campus snapshot; results may not generalize to every college or job market.</li>
+        <li>Factors like skills, projects, and interview performance aren't in the data, so they aren't in the model.</li>
+      </ul>
+    </section>
+
+    <section class="card reveal">
+      <h2 class="card__title">Ethics</h2>
+      <ul class="limits">
+        <li>Every claim on this site is traceable — to the model's feature importances or to statistics computed from the training data. Nothing is fabricated.</li>
+        <li>The model is transparent, not a black box: you can see exactly which factors drove your prediction and how strongly.</li>
+        <li>Placed is a self-reflection tool, not an automated hiring decision. It should inform your preparation, never define you.</li>
+      </ul>
+    </section>
+
+    <section class="card reveal">
+      <h2 class="card__title">Privacy</h2>
+      <ul class="limits">
+        <li>No account, no tracking, and no analytics — the app stores nothing about you on any server.</li>
+        <li>Your answers are sent once to the prediction API and are not persisted after the response is returned.</li>
+        <li>History and settings live only in your browser's local storage and can be exported or cleared anytime from Settings.</li>
+        <li>PDF reports are generated in memory and delivered straight to your browser — nothing is saved server-side.</li>
+      </ul>
+    </section>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ asset('js/model.js') }}" defer></script>
+{% endblock %}

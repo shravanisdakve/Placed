@@ -1,0 +1,226 @@
+/* /model — page-specific styles. */
+.page {
+  padding-block: 132px 96px;
+  min-height: 70vh;
+}
+
+.page__head {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.page__title {
+  margin: 0;
+  font-size: clamp(28px, 4.5vw, 40px);
+  letter-spacing: -0.03em;
+  font-weight: 800;
+  max-width: 640px;
+}
+
+.page__sub {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 17px;
+  max-width: 520px;
+}
+
+.page > .container > * + * {
+  margin-top: 20px;
+}
+
+/* ----- Metric cards ----- */
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.metric {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  gap: 6px;
+  align-content: start;
+}
+
+.metric__label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.metric__value {
+  font-size: 26px;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.metric__sub {
+  color: var(--text-tertiary);
+  font-size: 13px;
+}
+
+/* ----- Cards ----- */
+.card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-sm);
+}
+
+.card__title {
+  margin: 0 0 6px;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+}
+
+.card__sub {
+  margin: 0 0 20px;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+/* ----- Steps ----- */
+.steps {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.step__num {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.step h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+}
+
+.step p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 14.5px;
+}
+
+/* ----- Feature importance ----- */
+.imp {
+  display: grid;
+  gap: 14px;
+}
+
+.imp__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.imp__pct {
+  color: var(--text-tertiary);
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.imp__bar {
+  height: 10px;
+  border-radius: var(--radius-full);
+  background: var(--bg-inset);
+  overflow: hidden;
+}
+
+.imp__bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #7c66d6, var(--accent));
+}
+
+/* ----- Stream rates ----- */
+.streams {
+  display: grid;
+  gap: 10px;
+}
+
+.stream__row {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr auto;
+  gap: 14px;
+  align-items: center;
+}
+
+.stream__name {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.stream__bar {
+  height: 10px;
+  border-radius: var(--radius-full);
+  background: var(--bg-inset);
+  overflow: hidden;
+}
+
+.stream__bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--success), var(--accent));
+}
+
+.stream__pct {
+  font-size: 14px;
+  min-width: 44px;
+  text-align: right;
+}
+
+/* ----- Limitations ----- */
+.limits {
+  margin: 16px 0 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 10px;
+  color: var(--text-secondary);
+  font-size: 15px;
+}
+
+@media (max-width: 720px) {
+  .metrics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .stream__row {
+    grid-template-columns: 1fr auto;
+  }
+  .stream__bar {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}

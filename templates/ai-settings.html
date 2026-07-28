@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}AI Keys — Placed{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ asset('css/ai-settings.css') }}" />
+{% endblock %}
+
+{% block content %}
+<div class="page ai-settings">
+  <div class="container page__inner">
+    <header class="page__head reveal">
+      <span class="badge">AI Career Intelligence</span>
+      <h1 class="page__title">Connect your own AI</h1>
+      <p class="page__sub">
+        Bring your own API key. Keys are stored only in this browser and are
+        never sent to our server — your data stays with you and your provider.
+      </p>
+    </header>
+
+    <section class="card card--intro reveal" aria-labelledby="intro-title">
+      <h2 id="intro-title" class="card__head-title">How BYOK works</h2>
+      <p>
+        Every AI feature here is optional and clearly labeled <strong>AI Career
+        Intelligence</strong> — it is <em>never</em> the machine-learning
+        prediction. The prediction model still runs entirely on our server and
+        never sees your API keys or your AI answers.
+      </p>
+      <ul class="checklist">
+        <li>Your key is saved with <code>localStorage</code> in this browser only.</li>
+        <li>AI requests go directly from your browser to the provider you chose.</li>
+        <li>Remove a key at any time — nothing is stored on our side.</li>
+        <li>AI output is advisory guidance, not a placement guarantee.</li>
+      </ul>
+    </section>
+
+    <section class="card" aria-labelledby="providers-title">
+      <div class="card__head">
+        <h2 id="providers-title">Providers</h2>
+        <p>Add one or more keys. The first configured provider is used automatically.</p>
+      </div>
+      <div class="providers" data-ai-providers></div>
+    </section>
+
+    <section class="card" aria-labelledby="usage-title">
+      <div class="card__head">
+        <h2 id="usage-title">Where AI is used</h2>
+        <p>These features light up once a key is connected.</p>
+      </div>
+      <ul class="uses">
+        <li><strong>Career interview</strong> — a free-text summary of your career intelligence results.</li>
+        <li><strong>Resume Analyzer</strong> — a narrative review of your resume analysis.</li>
+        <li><strong>Mock Interview</strong> — richer per-answer feedback alongside the rule-based score.</li>
+      </ul>
+      <p class="muted">
+        Every career-intelligence question is grounded in published research and
+        hiring practice, not assumptions.
+      </p>
+    </section>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ asset('js/ai.js') }}" defer></script>
+<script src="{{ asset('js/ai-settings.js') }}" defer></script>
+{% endblock %}

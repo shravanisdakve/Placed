@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Settings — Placed{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ asset('css/settings.css') }}" />
+{% endblock %}
+
+{% block content %}
+<div class="page">
+  <div class="container page__inner">
+    <header class="page__head reveal">
+      <span class="badge">Preferences</span>
+      <h1 class="page__title">Settings</h1>
+      <p class="page__sub">Appearance, motion, and your data — all stored on this device.</p>
+    </header>
+
+    <div class="settings">
+      <section class="card" data-choice="theme" aria-labelledby="theme-title">
+        <div class="card__head">
+          <h2 id="theme-title">Appearance</h2>
+          <p>How the app looks. "System" follows your operating system.</p>
+        </div>
+        <div class="seg" role="group" aria-label="Theme">
+          <button class="seg__btn" data-value="light" aria-pressed="false">Light</button>
+          <button class="seg__btn" data-value="dark" aria-pressed="false">Dark</button>
+          <button class="seg__btn" data-value="system" aria-pressed="false">System</button>
+        </div>
+      </section>
+
+      <section class="card" data-choice="motion" aria-labelledby="motion-title">
+        <div class="card__head">
+          <h2 id="motion-title">Motion</h2>
+          <p>Reduce animations for comfort and accessibility.</p>
+        </div>
+        <div class="seg" role="group" aria-label="Motion">
+          <button class="seg__btn" data-value="full" aria-pressed="false">Full</button>
+          <button class="seg__btn" data-value="reduce" aria-pressed="false">Reduced</button>
+          <button class="seg__btn" data-value="system" aria-pressed="false">System</button>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="data-title">
+        <div class="card__head">
+          <h2 id="data-title">Your data</h2>
+          <p>Prediction history is kept in your browser and never leaves this device.</p>
+        </div>
+        <div class="data-actions">
+          <button class="btn btn-outline" data-export type="button">Export history</button>
+          <button class="btn btn-outline is-danger" data-clear type="button">Clear history</button>
+        </div>
+        <p class="data-count" data-data-count>No saved predictions.</p>
+      </section>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ asset('js/settings.js') }}" defer></script>
+{% endblock %}

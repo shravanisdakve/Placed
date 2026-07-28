@@ -1,0 +1,116 @@
+/* /settings — page-specific styles. */
+.page {
+  padding-block: 132px 96px;
+  min-height: 70vh;
+}
+
+.page__inner {
+  max-width: 720px;
+}
+
+.page__head {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.page__title {
+  margin: 0;
+  font-size: clamp(28px, 4.5vw, 40px);
+  letter-spacing: -0.03em;
+  font-weight: 800;
+}
+
+.page__sub {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 17px;
+  max-width: 460px;
+}
+
+.settings {
+  display: grid;
+  gap: 16px;
+}
+
+.card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  gap: 20px;
+}
+
+.card__head h2 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  letter-spacing: -0.02em;
+}
+
+.card__head p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+/* ----- Segmented control ----- */
+.seg {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  background: var(--bg-inset);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  width: 100%;
+}
+
+.seg__btn {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 0;
+  border-radius: calc(var(--radius-md) - 5px);
+  cursor: pointer;
+  transition: background 0.2s var(--ease), color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+
+.seg__btn:hover {
+  color: var(--text);
+}
+
+.seg__btn.is-selected {
+  background: var(--bg);
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ----- Data actions ----- */
+.data-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn.is-danger {
+  color: var(--danger);
+  border-color: rgba(214, 69, 69, 0.35);
+}
+
+.btn.is-danger:hover {
+  border-color: var(--danger);
+  color: var(--danger);
+  background: rgba(214, 69, 69, 0.06);
+}
+
+.data-count {
+  margin: 0;
+  color: var(--text-tertiary);
+  font-size: 13.5px;
+}

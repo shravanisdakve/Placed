@@ -1,0 +1,235 @@
+{% extends "base.html" %}
+
+{% block title %}Placement Interview — Placed{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ asset('css/interview.css') }}" />
+<link rel="stylesheet" href="{{ asset('css/career-interview.css') }}" />
+{% endblock %}
+
+{% block content %}
+<div class="interview">
+  <div class="container interview__progress">
+    <span class="interview__counter" data-progress-counter aria-live="polite">Get started</span>
+    <div class="interview__bar" aria-hidden="true"><div data-progress-bar></div></div>
+  </div>
+
+  <main class="interview__main">
+    <!-- ============ Welcome ============ -->
+    <section class="screen is-active" data-screen="welcome" aria-label="Welcome">
+      <div class="screen__inner">
+        <div class="welcome-card">
+          <div class="welcome-card__header">
+            <span class="badge badge--glow">✨ AI Placement Predictor · 7 Academic Signals</span>
+            <h1 class="welcome-title">Predict your campus placement odds in <span class="hero__accent">under 60 seconds</span>.</h1>
+            <p class="welcome-text">
+              Answer seven quick questions about your academic profile. Our Random Forest machine learning model evaluates your inputs against 2,966 historical student placement outcomes.
+            </p>
+          </div>
+
+          <div class="welcome-card__features">
+            <div class="wf-item">
+              <span class="wf-icon">⚡</span>
+              <div>
+                <strong>Instant Machine Learning Prediction</strong>
+                <p>Get a precise probability score and confidence tier grounded in scikit-learn models.</p>
+              </div>
+            </div>
+            <div class="wf-item">
+              <span class="wf-icon">📊</span>
+              <div>
+                <strong>Competency Radar &amp; What-If Simulator</strong>
+                <p>Visualize your 5-axis profile radar and test target CGPA improvements live.</p>
+              </div>
+            </div>
+            <div class="wf-item">
+              <span class="wf-icon">🔒</span>
+              <div>
+                <strong>100% Private &amp; Instant</strong>
+                <p>No account required. Answers are analyzed in real time without storing your data.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="welcome-card__actions">
+            <button class="btn btn-primary btn-lg welcome-btn" data-action="start" type="button">
+              <span>Start Prediction Now</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+            <span class="welcome-time-tag">⏱️ Takes ~45 seconds · 7 short questions</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Q1 · Age ============ -->
+    <section class="screen" data-screen="age" hidden>
+      <div class="screen__inner">
+        <div class="question-card">
+          <fieldset class="question">
+            <legend class="question__head">
+              <span class="question__meta"><i class="q-icon">👤</i> Step 1 of 7 · Demographics</span>
+              <h2 class="question__title">How old are you?</h2>
+            </legend>
+            <div class="options options--pill" data-options="age" role="radiogroup" aria-label="How old are you?"></div>
+          </fieldset>
+          <div class="screen__actions">
+            <button class="btn btn-ghost" data-action="back">← Back</button>
+            <span class="auto-advance-hint">Select an option to proceed</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Q2 · Gender ============ -->
+    <section class="screen" data-screen="gender" hidden>
+      <div class="screen__inner">
+        <div class="question-card">
+          <fieldset class="question">
+            <legend class="question__head">
+              <span class="question__meta"><i class="q-icon">⚧</i> Step 2 of 7 · Representation</span>
+              <h2 class="question__title">What's your gender?</h2>
+            </legend>
+            <div class="options" data-options="gender" role="radiogroup" aria-label="What's your gender?"></div>
+          </fieldset>
+          <div class="screen__actions">
+            <button class="btn btn-ghost" data-action="back">← Back</button>
+            <span class="auto-advance-hint">Select an option to proceed</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Q3 · Stream ============ -->
+    <section class="screen" data-screen="stream" hidden>
+      <div class="screen__inner">
+        <div class="question-card">
+          <fieldset class="question">
+            <legend class="question__head">
+              <span class="question__meta"><i class="q-icon">🎓</i> Step 3 of 7 · Academic Field</span>
+              <h2 class="question__title">Which engineering stream are you in?</h2>
+            </legend>
+            <div class="options options--grid" data-options="stream" role="radiogroup" aria-label="Which engineering stream are you in?"></div>
+          </fieldset>
+          <div class="screen__actions">
+            <button class="btn btn-ghost" data-action="back">← Back</button>
+            <span class="auto-advance-hint">Select an option to proceed</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Q4 · Internships ============ -->
+    <section class="screen" data-screen="internships" hidden>
+      <div class="screen__inner">
+        <div class="question-card">
+          <fieldset class="question">
+            <legend class="question__head">
+              <span class="question__meta"><i class="q-icon">💼</i> Step 4 of 7 · Industry Experience</span>
+              <h2 class="question__title">How many internships have you completed?</h2>
+            </legend>
+            <div class="options" data-options="internships" role="radiogroup" aria-label="How many internships have you done?"></div>
+          </fieldset>
+          <div class="screen__actions">
+            <button class="btn btn-ghost" data-action="back">← Back</button>
+            <span class="auto-advance-hint">Select an option to proceed</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Q5 · CGPA ============ -->
+    <section class="screen" data-screen="cgpa" hidden>
+      <div class="screen__inner">
+        <div class="question-card">
+          <fieldset class="question">
+            <legend class="question__head">
+              <span class="question__meta"><i class="q-icon">📊</i> Step 5 of 7 · Academic Score</span>
+              <h2 class="question__title">What is your current CGPA score?</h2>
+            </legend>
+            <div class="cgpa-box">
+              <div class="slider-wrap">
+                <output class="slider-value" data-cgpa-value>0.0</output>
+                <span class="slider-scale">/ 10.0</span>
+                <span class="cgpa-status-tag" data-cgpa-tag>Set score</span>
+              </div>
+              <input class="slider" type="range" data-cgpa min="0" max="10" step="0.1" value="0" aria-label="Current CGPA from 0 to 10" />
+              <div class="slider-labels" aria-hidden="true">
+                <span>0.0 (Min)</span>
+                <span>5.0</span>
+                <span>10.0 (Max)</span>
+              </div>
+            </div>
+          </fieldset>
+          <div class="screen__actions">
+            <button class="btn btn-ghost" data-action="back">← Back</button>
+            <button class="btn btn-primary" data-action="next" disabled>Continue →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Q6 · Hostel ============ -->
+    <section class="screen" data-screen="hostel" hidden>
+      <div class="screen__inner">
+        <div class="question-card">
+          <fieldset class="question">
+            <legend class="question__head">
+              <span class="question__meta"><i class="q-icon">🏠</i> Step 6 of 7 · Campus Residence</span>
+              <h2 class="question__title">Do you live in a campus hostel?</h2>
+            </legend>
+            <div class="options" data-options="hostel" role="radiogroup" aria-label="Do you live in a hostel?"></div>
+          </fieldset>
+          <div class="screen__actions">
+            <button class="btn btn-ghost" data-action="back">← Back</button>
+            <span class="auto-advance-hint">Select an option to proceed</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Q7 · Backlogs ============ -->
+    <section class="screen" data-screen="backlogs" hidden>
+      <div class="screen__inner">
+        <div class="question-card">
+          <fieldset class="question">
+            <legend class="question__head">
+              <span class="question__meta"><i class="q-icon">📋</i> Step 7 of 7 · Academic History</span>
+              <h2 class="question__title">What is your backlog record?</h2>
+            </legend>
+            <div class="options" data-options="backlogs" role="radiogroup" aria-label="What's your history of backlogs?"></div>
+          </fieldset>
+          <div class="screen__actions">
+            <button class="btn btn-ghost" data-action="back">← Back</button>
+            <span class="auto-advance-hint">Selecting will generate your prediction ⚡</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Loading / analysis ============ -->
+    <section class="screen" data-screen="loading" hidden aria-live="polite">
+      <div class="screen__inner screen__inner--center">
+        <div class="analysis">
+          <div class="analysis__spinner" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none"><path d="M24 4a20 20 0 1 0 20 20" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+          </div>
+          <ul class="analysis__list" data-analysis-list aria-label="Analysis steps"></ul>
+          <p class="analysis__status" data-analysis-status>Generating prediction…</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Results ============ -->
+    <section class="screen" data-screen="results" hidden aria-live="polite">
+      <div class="screen__inner" data-results-root></div>
+    </section>
+  </main>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ asset('js/ai.js') }}" defer></script>
+<script src="{{ asset('js/interview.js') }}" defer></script>
+<script src="{{ asset('js/career-interview.js') }}" defer></script>
+{% endblock %}

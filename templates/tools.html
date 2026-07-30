@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}Profile Tools — Placed{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ asset('css/career-interview.css') }}" />
+<link rel="stylesheet" href="{{ asset('css/tools.css') }}" />
+{% endblock %}
+
+{% block content %}
+<div class="page tools">
+  <div class="container page__inner">
+    <header class="page__head reveal">
+      <span class="badge">Profile Tools</span>
+      <h1 class="page__title">Review your profile</h1>
+      <p class="page__sub">
+        Upload a resume or run any check below. Scores are advisory and stay
+        completely separate from the prediction model — use them to sharpen
+        your profile before interviews.
+      </p>
+    </header>
+
+    <div class="tabs" role="tablist" aria-label="Profile tools">
+      <button type="button" class="tabs__btn is-active" role="tab" aria-selected="true" data-tool-tab="resume">Resume</button>
+      <button type="button" class="tabs__btn" role="tab" aria-selected="false" data-tool-tab="github">GitHub</button>
+      <button type="button" class="tabs__btn" role="tab" aria-selected="false" data-tool-tab="linkedin">LinkedIn</button>
+      <button type="button" class="tabs__btn" role="tab" aria-selected="false" data-tool-tab="mock">Mock Interview</button>
+    </div>
+
+    <div class="tool" data-tool-panel="resume">
+      <p class="tool__muted">PDF resumes only, up to 1 MB. Everything is analyzed in-place; nothing is stored.</p>
+      <div class="tool__row">
+        <input class="form__input" type="file" accept="application/pdf" data-resume-file />
+        <button class="btn btn-primary" type="button" data-resume-analyze>Analyze resume</button>
+      </div>
+      <p class="tool__status" data-resume-status aria-live="polite"></p>
+      <div class="tool__results" data-resume-results hidden></div>
+    </div>
+
+    <div class="tool" data-tool-panel="github" hidden>
+      <div class="tool__row">
+        <input class="form__input" type="text" placeholder="GitHub username" data-github-user />
+        <button class="btn btn-primary" type="button" data-github-run>Analyze</button>
+      </div>
+      <label class="tool__muted"><input type="checkbox" data-github-token-box /> Use a personal access token (optional — stays in this browser)</label>
+      <input class="form__input" type="password" placeholder="ghp_… (optional)" data-github-token hidden />
+      <p class="tool__status" data-github-status aria-live="polite"></p>
+      <div class="tool__results" data-github-results hidden></div>
+    </div>
+
+    <div class="tool" data-tool-panel="linkedin" hidden>
+      <p class="tool__muted">Paste your LinkedIn About, summary, and experience.</p>
+      <textarea class="form__input tool__textarea" rows="6" data-linkedin-text placeholder="Paste your LinkedIn profile text here…"></textarea>
+      <div class="tool__row">
+        <button class="btn btn-primary" type="button" data-linkedin-run>Review</button>
+      </div>
+      <p class="tool__status" data-linkedin-status aria-live="polite"></p>
+      <div class="tool__results" data-linkedin-results hidden></div>
+    </div>
+
+    <div class="tool" data-tool-panel="mock" hidden>
+      <div class="tool__row">
+        <select class="form__input form__select" data-mock-role>
+          {% set roles = ["Software Engineer", "Frontend Developer", "Backend Developer", "AI / ML Engineer", "Data Scientist", "Cybersecurity", "Cloud Engineer"] %}
+          {% for r in roles %}<option value="{{ r }}">{{ r }}</option>{% endfor %}
+        </select>
+        <button class="btn btn-primary" type="button" data-mock-start>Start mock</button>
+      </div>
+      <p class="tool__status" data-mock-status aria-live="polite"></p>
+      <div class="tool__quiz" data-mock-quiz hidden></div>
+      <div class="tool__results" data-mock-results hidden></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ asset('js/tools.js') }}" defer></script>
+{% endblock %}

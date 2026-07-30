@@ -1,0 +1,127 @@
+/* /tools — standalone profile tools page. */
+.tools .page__inner {
+  max-width: 880px;
+  padding-top: calc(var(--nav-h) + 32px);
+  padding-bottom: 72px;
+}
+
+.tools .page__head {
+  margin-bottom: 32px;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 32px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.tabs__btn {
+  background: transparent;
+  border: 0;
+  padding: 12px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s var(--ease);
+  white-space: nowrap;
+}
+
+.tabs__btn:hover {
+  color: var(--text);
+  background: var(--bg-subtle);
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+}
+
+.tabs__btn.is-active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.tool {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  gap: 20px;
+  animation: toolIn 0.3s var(--ease) both;
+}
+
+@keyframes toolIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.tool[hidden] {
+  display: none !important;
+}
+
+.tool__muted {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-tertiary);
+}
+
+.tool__row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.form__input {
+  flex: 1;
+  min-width: 240px;
+  padding: 12px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  color: var(--text);
+  font-size: 15px;
+  font-family: inherit;
+  transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+
+.form__input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.tool__textarea {
+  width: 100%;
+  resize: vertical;
+}
+
+.tool__status {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.tool__results {
+  display: grid;
+  gap: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.tool__quiz {
+  display: grid;
+  gap: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}

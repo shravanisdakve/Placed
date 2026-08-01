@@ -1,5 +1,12 @@
 # Placed — Campus Placement Predictor
 
+[![Live App](https://img.shields.io/badge/Live_App-placed--17dn.onrender.com-6E56CF?style=for-the-badge&logo=render)](https://placed-17dn.onrender.com)
+[![Python](https://img.shields.io/badge/Python-3.12-blue?style=for-the-badge&logo=python)](https://www.python.org)
+[![Flask](https://img.shields.io/badge/Flask-3.1-black?style=for-the-badge&logo=flask)](https://flask.palletsprojects.com)
+[![scikit-learn](https://img.shields.io/badge/scikit--learn-1.6-orange?style=for-the-badge&logo=scikit-learn)](https://scikit-learn.org)
+
+> 🚀 **Live Demo**: **[https://placed-17dn.onrender.com](https://placed-17dn.onrender.com)**
+
 A Flask web app that predicts a student's campus placement odds with a
 scikit-learn Random Forest model, then explains *why* — with model-grounded
 reasons, profile comparisons, a readiness score, interactive SVG competency radar chart, live what-if scenario simulation, and prioritized
